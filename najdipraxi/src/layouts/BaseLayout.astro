@@ -1,0 +1,19 @@
+---
+const { title = "NajdiPraxi – příležitosti pro studenty", description = "Najdi odbornou praxi, stáž nebo první pracovní zkušenost." } = Astro.props;
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} /><title>{title}</title>
+</head>
+<body>
+  <header><a class="brand" href="/">Najdi<span>Praxi</span><b>.</b></a><nav><a href="/nabidky">Najít nabídku</a><a href="/rady">Rady a tipy</a></nav><a class="cta" href="/nabidky">Prozkoumat nabídky ↗</a></header>
+  <main><slot /></main>
+  <footer><a class="brand" href="/">Najdi<span>Praxi</span><b>.</b></a><p>První zkušenost nemusí být těžké najít.</p><small>© 2026 NajdiPraxi · Ukázková verze projektu</small></footer>
+</body>
+</html>
+<style is:global>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#17233b;background:#f7f8fc}*{box-sizing:border-box}body{margin:0}a{text-decoration:none;color:inherit}header{height:78px;background:white;border-bottom:1px solid #e8ecf5;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;position:sticky;top:0}.brand{font:800 25px Manrope;letter-spacing:-1px}.brand span{color:#5368e8}.brand b{color:#ff9b67}nav{display:flex;gap:30px;font-size:14px;color:#66728a;font-weight:700}.cta,.button{background:#5368e8;color:white;padding:13px 18px;border-radius:11px;font-size:13px;font-weight:800}.container{width:min(1100px,88vw);margin:auto}.hero{padding:80px 0;background:linear-gradient(120deg,#fff,#edf0ff)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.eyebrow{font-size:12px;color:#5368e8;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h1,.page h1{font:800 clamp(40px,5vw,64px)/1.08 Manrope;letter-spacing:-2px;margin:18px 0}.hero h1 em{color:#5368e8;font-style:normal}.lead{font-size:18px;line-height:1.7;color:#748098;max-width:560px}.actions{display:flex;gap:12px;margin-top:28px}.secondary{background:white;color:#263653;border:1px solid #e2e7f0}.preview,.card,.tip,.detail{background:white;border:1px solid #e7ebf4;border-radius:18px;padding:22px}.preview{box-shadow:0 20px 55px #253c7415}.preview .card{margin-top:12px}.section{padding:65px 0}.section h2{font:800 30px Manrope}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card h3,.tip h3{font:700 17px Manrope}.muted{color:#7a869b;line-height:1.65;font-size:14px}.tag{display:inline-block;background:#eef0ff;color:#5368e8;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;margin-right:5px}.demo{background:#fff0e6;color:#a95b31}.link{display:inline-block;color:#5368e8;font-weight:800;font-size:13px;margin-top:10px}.page{background:#eef0ff;padding:50px 0}.page h1{font-size:42px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:22px 0}.filters input,.filters select{padding:13px;border:1px solid #e1e6f0;border-radius:10px;background:white;min-width:0}.detail{max-width:760px;margin:50px auto;padding:32px}.notice{background:#fff1e7;color:#98532e;padding:14px;border-radius:10px;font-size:13px;line-height:1.5;margin:20px 0}.tips{display:grid;grid-template-columns:1fr 1fr;gap:16px}footer{background:#111b34;color:#e5eaff;padding:40px 7vw}footer p,footer small{color:#aab5ce}@media(max-width:720px){header{padding:0 5vw}nav{gap:12px;font-size:12px}.cta{display:none}.hero-grid{grid-template-columns:1fr}.grid,.tips{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.hero{padding:55px 0}}
+</style>

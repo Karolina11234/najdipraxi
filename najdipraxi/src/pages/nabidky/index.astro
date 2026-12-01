@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { offers } from '../../data/offers';
+---
+<BaseLayout title="Nabídky | NajdiPraxi">
+<section class="page"><div class="container"><span class="eyebrow">Studentské příležitosti</span><h1>Najdi nabídku, která ti sedne.</h1><p class="muted">Vyhledávej ukázkové praxe, stáže a brigády.</p></div></section>
+<section class="section container"><div class="filters"><input id="q" placeholder="Hledat pozici, firmu nebo obor…" aria-label="Hledat"/><select id="kind"><option value="">Všechny typy</option><option>Praxe</option><option>Stáž</option><option>Brigáda</option></select><select id="loc"><option value="">Všechny lokality</option>{[...new Set(offers.map(o=>o.location))].map(l=><option>{l}</option>)}</select><select id="remote"><option value="">Všechny formy</option><option value="yes">Remote možný</option><option value="no">Na místě</option></select></div><p id="count" class="muted">{offers.length} ukázkové nabídky</p><div class="grid" id="list">{offers.map(o=><article class="card" data-search={`${o.title} ${o.company} ${o.field}`.toLowerCase()} data-kind={o.kind} data-loc={o.location} data-remote={o.remote?'yes':'no'}><span class="tag">{o.kind}</span><span class="tag">{o.field}</span><span class="tag demo">DEMO</span><h3>{o.title}</h3><p class="muted">{o.company} · {o.location}</p><p class="muted">{o.remote?'Možnost práce na dálku':'Práce na místě'}</p><a class="link" href={`/nabidky/${o.id}`}>Zobrazit detail →</a></article>)}</div><p id="empty" class="muted" hidden>Žádná nabídka neodpovídá filtrům.</p><div class="notice">Všechny záznamy jsou demonstrační, nejde o skutečné pracovní nabídky.</div></section>
+<script>
+const q=document.querySelector('#q'),k=document.querySelector('#kind'),l=document.querySelector('#loc'),r=document.querySelector('#remote'),cards=[...document.querySelectorAll('#list article')];
+function run(){let n=0;cards.forEach(c=>{const ok=c.dataset.search.includes(q.value.toLowerCase())&&(!k.value||c.dataset.kind===k.value)&&(!l.value||c.dataset.loc===l.value)&&(!r.value||c.dataset.remote===r.value);c.hidden=!ok;if(ok)n++});document.querySelector('#count').textContent=`${n} z ${cards.length} ukázkových nabídek`;document.querySelector('#empty').hidden=n!==0}
+[q,k,l,r].forEach(x=>x.addEventListener('input',run));
+</script>
+</BaseLayout>

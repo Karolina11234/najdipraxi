@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { offers } from '../data/offers';
+---
+<BaseLayout>
+<section class="hero"><div class="container hero-grid"><div><span class="eyebrow">Kariérní start bez zbytečného hledání</span><h1>Najdi si místo,<br/>kde začne <em>tvůj příběh.</em></h1><p class="lead">Odborné praxe, stáže a první pracovní zkušenosti přehledně na jednom místě. Méně hledání po webech, více času na příležitosti.</p><div class="actions"><a class="button" href="/nabidky">Prohlédnout nabídky ↗</a><a class="button secondary" href="/rady">Jak začít?</a></div></div><div class="preview"><span class="eyebrow">Tvůj další krok</span>{offers.slice(0,2).map(o=><div class="card"><span class="tag">{o.kind}</span><span class="tag demo">DEMO</span><h3>{o.title}</h3><p class="muted">{o.location} · {o.company}</p></div>)}<p class="muted">Ilustrační náhled – nabídky jsou zatím demonstrační.</p></div></div></section>
+<section class="section container"><span class="eyebrow">Začni objevovat</span><h2>Možná právě tady čeká tvoje příležitost.</h2><div class="grid">{offers.slice(0,3).map(o=><article class="card"><span class="tag">{o.kind}</span><span class="tag demo">DEMO</span><h3>{o.title}</h3><p class="muted">{o.company} · {o.location}</p><a class="link" href={`/nabidky/${o.id}`}>Zobrazit detail →</a></article>)}</div></section>
+</BaseLayout>
